@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>For SABANA MONDAL — AP DECET Entrance Exam Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #080808;
+            --bg-secondary: #0f0f0f;
+            --bg-card: #141414;
+            --bg-card-hover: #1c1c1c;
+            --text-primary: #f2efe6;
+            --text-secondary: #b5b0a4;
+            --text-muted: #7a7568;
+            --crimson: #8b1a1a;
+            --crimson-bright: #b52020;
+            --crimson-glow: #c0392b;
+            --gold: #b8942e;
+            --gold-light: #d4b84a;
+            --gold-pale: #c9a84c;
+            --border-subtle: #252525;
+            --border-gold: #3d3520;
+            --white: #f7f5f0;
+            --section-gap: clamp(3rem, 8vw, 7rem);
+            --card-radius: 4px;
+            --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+            --font-body: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            --transition-smooth: 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+            letter-spacing: 0.01em;
+        }
+
+        /* ============ PERSONAL DEDICATION ============ */
+        .hero-dedication {
+            font-family: var(--font-heading);
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            display: inline-block;
+            width: 100%;
+        }
+        .dedication-name {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 700;
+            display: block;
+            background: linear-gradient(90deg, #ff8a8a, #ffd93d, #6bcb77, #4d96ff, #c084fc, #ff8a8a);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            animation: gradient-shift 5s ease infinite, pulse-glow-name 2s ease-in-out infinite;
+            text-shadow: none;
+            margin-top: 0.2rem;
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes pulse-glow-name {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 217, 61, 0.6)); }
+            50% { filter: drop-shadow(0 0 18px rgba(255, 107, 107, 0.9)); }
+        }
+
+        /* ============ iOS / WHATSAPP NOTICE ============ */
+        #ios-notice {
+            background: #1a180a;
+            border: 2px solid #d4b84a;
+            color: #f7f5f0;
+            padding: 14px 18px;
+            margin: 0;
+            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            position: relative;
+            z-index: 10000;
+            display: block;
+        }
+        #ios-notice strong { color: #d4b84a; }
+        #ios-notice .sub-text { font-size: 12px; color: #b5b0a4; }
+        #dismiss-notice {
+            display: inline-block;
+            margin: 8px auto 0;
+            background: #d4b84a;
+            color: #080808;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 3px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        #dismiss-notice:active { background: #b8942e; }
+        body.js-ready #ios-notice { display: block; }
+        body.js-ready #ios-notice.dismissed { display: none; }
+
+        ::selection { background: var(--crimson); color: var(--white); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3d3d3d; }
+
+        /* ============ NAVIGATION ============ */
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 8, 8, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0 clamp(1rem, 4vw, 3rem);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+            transition: all var(--transition-smooth);
+        }
+        .nav-bar.scrolled {
+            border-bottom-color: var(--border-gold);
+            box-shadow: 0 1px 20px rgba(0, 0, 0, 0.6);
+        }
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 0.04em;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+        .nav-logo span { color: var(--text-primary); font-weight: 400; }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.6rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            transition: color var(--transition-smooth);
+            position: relative;
+            white-space: nowrap;
+            padding: 4px 0;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold-light);
+            transition: width var(--transition-smooth);
+        }
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--gold-light); }
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 100%; }
+        .nav-mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            z-index: 1001;
+        }
+        .nav-mobile-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--gold-light);
+            margin: 5px 0;
+            transition: all var(--transition-smooth);
+            border-radius: 1px;
+        }
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: rgba(8, 8, 8, 0.97);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1.5rem clamp(1rem, 4vw, 2rem);
+                gap: 1rem;
+                border-bottom: 1px solid var(--border-subtle);
+                transform: translateY(-120%);
+                transition: transform var(--transition-smooth);
+                max-height: 70vh;
+                overflow-y: auto;
+            }
+            .nav-links.open { transform: translateY(0); }
+            .nav-mobile-toggle { display: block; }
+            .nav-links a { font-size: 0.85rem; }
+        }
+
+        /* ============ LAYOUT ============ */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 clamp(1.2rem, 5vw, 3rem);
+            position: relative;
+        }
+        .section {
+            padding: var(--section-gap) 0;
+            position: relative;
+        }
+        .section-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+            margin: 0 auto;
+            max-width: 80%;
+            opacity: 0.7;
+        }
+
+        /* ============ SCROLL REVEAL ============ */
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        body.js-ready .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        body.js-ready .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-stagger>*:nth-child(1) { transition-delay: 0s; }
+        .reveal-stagger>*:nth-child(2) { transition-delay: 0.1s; }
+        .reveal-stagger>*:nth-child(3) { transition-delay: 0.2s; }
+        .reveal-stagger>*:nth-child(4) { transition-delay: 0.3s; }
+        .reveal-stagger>*:nth-child(5) { transition-delay: 0.4s; }
+        .reveal-stagger>*:nth-child(6) { transition-delay: 0.5s; }
+        .reveal-stagger>*:nth-child(7) { transition-delay: 0.6s; }
+        .reveal-stagger>*:nth-child(8) { transition-delay: 0.7s; }
+
+        /* ============ SECTION HEADERS (OVERLAP FIXED) ============ */
+        .section-number {
+            font-family: var(--font-heading);
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            color: rgba(139, 26, 26, 0.25);
+            line-height: 0.8;
+            letter-spacing: -0.03em;
+            position: absolute;
+            top: -0.15em;
+            left: -0.1em;
+            z-index: 0;
+            user-select: none;
+            pointer-events: none;
+        }
+        .section-header-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color var(--transition-smooth);
+            padding-bottom: 0.3rem;
+            position: relative;
+            z-index: 2;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .collapsible-section .section-header-trigger:hover {
+            border-bottom-color: rgba(200, 160, 70, 0.4);
+        }
+        .collapsible-section .section-header-trigger .toggle-icon {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--gold-light);
+            transition: transform 0.35s ease;
+            display: inline-block;
+            line-height: 1;
+            margin-left: 1.5rem;
+            flex-shrink: 0;
+        }
+        .collapsible-section.open .section-header-trigger .toggle-icon {
+            transform: rotate(45deg);
+        }
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 0.02em;
+        }
+        .section-subtitle {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            max-width: 650px;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        .gold-accent { color: var(--gold-light); }
+        .crimson-accent { color: var(--crimson-glow); }
+
+        /* ============ COLLAPSIBLE CONTENT ============ */
+        .collapsible-content {
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+            will-change: max-height;
+            max-height: none;
+        }
+        body.js-ready .collapsible-content {
+            max-height: 0;
+        }
+        body.js-ready .collapsible-section.open .collapsible-content {
+            max-height: none;
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 4rem 1rem;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(139, 26, 26, 0.08) 0%, transparent 70%),
+                radial-gradient(ellipse at 30% 20%, rgba(200, 160, 70, 0.04) 0%, transparent 55%);
+            pointer-events: none; z-index: 0;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
+        .hero-badge {
+            display: inline-block; font-family: var(--font-body); font-size: 0.7rem; font-weight: 600;
+            letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-pale);
+            border: 1px solid var(--border-gold); padding: 6px 18px; margin-bottom: 2rem;
+            border-radius: 2px; background: rgba(200, 160, 70, 0.04);
+        }
+        .hero-title {
+            font-family: var(--font-heading); font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 700; line-height: 1.15; letter-spacing: 0.01em; color: var(--text-primary);
+            margin-bottom: 1.2rem;
+        }
+        .hero-title .gold { color: var(--gold-light); }
+        .hero-subtitle {
+            font-family: var(--font-body); font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-secondary); font-weight: 400; letter-spacing: 0.04em;
+            margin-bottom: 3rem; position: relative; display: inline-block;
+        }
+        .hero-subtitle::after {
+            content: ''; position: absolute; bottom: -8px; left: 50%;
+            transform: translateX(-50%); width: 60px; height: 2px; background: var(--crimson-bright);
+        }
+        .hero-stats { display: flex; gap: clamp(2rem, 5vw, 4rem); justify-content: center; flex-wrap: wrap; }
+        .hero-stat { text-align: center; min-width: 120px; }
+        .hero-stat-number {
+            font-family: var(--font-heading); font-size: clamp(2.6rem, 5vw, 3.6rem);
+            font-weight: 700; color: var(--gold-light); line-height: 1; display: block;
+        }
+        .hero-stat-label {
+            font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: 0.08em; margin-top: 0.4rem; display: block;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(200, 160, 70, 0.3); }
+            50% { text-shadow: 0 0 40px rgba(200, 160, 70, 0.6), 0 0 80px rgba(200, 160, 70, 0.2); }
+        }
+        .hero-stat-number.animating { animation: pulse-glow 2s ease-in-out; }
+
+        /* ============ CARDS ============ */
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: var(--card-radius); padding: 1.6rem; transition: all var(--transition-smooth);
+            position: relative; overflow: hidden;
+        }
+        .card:hover { background: var(--bg-card-hover); border-color: #3a3a3a; transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(200,160,70,0.08); }
+        .card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-pale), transparent); opacity: 0; transition: opacity var(--transition-smooth); }
+        .card:hover::before { opacity: 0.6; }
+        .card-gold-border { border-color: var(--border-gold); }
+        .card-gold-border:hover { border-color: var(--gold-pale); box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 25px rgba(200,160,70,0.1); }
+        .card-title { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.6rem; }
+        .card-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+        .card-tag { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; border-radius: 2px; margin-bottom: 0.8rem; }
+        .tag-crimson { background: rgba(139,26,26,0.3); color: #e07070; border: 1px solid rgba(139,26,26,0.5); }
+        .tag-gold { background: rgba(200,160,70,0.12); color: var(--gold-light); border: 1px solid rgba(200,160,70,0.3); }
+        .tag-green { background: rgba(40,120,60,0.2); color: #6dba82; border: 1px solid rgba(40,120,60,0.4); }
+
+        /* ============ GRIDS ============ */
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        @media (max-width: 768px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* ============ PROGRESS BARS ============ */
+        .progress-wrap { margin-bottom: 1.2rem; position: relative; z-index: 1; }
+        .progress-label-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.3rem; }
+        .progress-label { font-size: 0.85rem; font-weight: 500; color: var(--text-primary); }
+        .progress-pct { font-size: 0.8rem; font-weight: 600; color: var(--gold-light); }
+        .progress-bar-bg { width: 100%; height: 6px; background: #1e1e1e; border-radius: 3px; overflow: hidden; }
+        .progress-bar-fill {
+            height: 100%; background: linear-gradient(90deg, var(--crimson), var(--gold-pale));
+            border-radius: 3px; width: var(--target-width); transition: width 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        body.js-ready .progress-bar-fill { width: 0; }
+        body.js-ready .progress-bar-fill.animated { width: var(--target-width); }
+
+        /* ============ TIMELINE ============ */
+        .timeline-horizontal { display: flex; gap: 2rem; position: relative; padding: 2rem 0; overflow-x: auto; scroll-snap-type: x proximity; z-index: 1; }
+        .timeline-horizontal::before { content: ''; position: absolute; top: 50px; left: 0; right: 0; height: 2px; background: var(--border-subtle); z-index: 0; }
+        .timeline-phase { flex: 1; min-width: 250px; scroll-snap-align: start; position: relative; z-index: 1; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: 1.8rem 1.4rem; transition: all var(--transition-smooth); }
+        .timeline-phase:hover { border-color: var(--border-gold); box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+        .timeline-dot { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-primary); border: 3px solid var(--gold-pale); position: absolute; top: -14px; left: 2rem; z-index: 2; }
+        .timeline-phase-num { font-family: var(--font-heading); font-size: 3rem; font-weight: 700; color: rgba(200,160,70,0.2); line-height: 1; margin-bottom: 0.5rem; }
+        .timeline-phase-title { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.5rem; }
+        .timeline-phase-days { font-size: 0.75rem; color: var(--gold-pale); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+        .timeline-checklist { list-style: none; font-size: 0.85rem; color: var(--text-secondary); }
+        .timeline-checklist li { padding: 0.3rem 0; padding-left: 1.2rem; position: relative; }
+        .timeline-checklist li::before { content: '◆'; position: absolute; left: 0; color: var(--crimson-glow); font-size: 0.5rem; top: 0.55rem; }
+        @media (max-width: 768px) {
+            .timeline-horizontal { flex-direction: column; gap: 2.5rem; overflow-x: visible; }
+            .timeline-horizontal::before { top: 0; bottom: 0; left: 28px; right: auto; width: 2px; height: 100%; }
+            .timeline-dot { top: 1.2rem; left: -28px; }
+            .timeline-phase { margin-left: 40px; }
+        }
+
+        /* ============ HEX GRID ============ */
+        .hex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; position: relative; z-index: 1; }
+        .hex-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: 1.8rem 1.4rem; text-align: center; transition: all var(--transition-smooth); position: relative; }
+        .hex-card:hover { border-color: var(--gold-pale); transform: translateY(-4px); box-shadow: 0 16px 45px rgba(0,0,0,0.6); }
+        .hex-card-icon { font-size: 2.4rem; margin-bottom: 0.8rem; display: block; }
+        .hex-card-num { font-family: var(--font-heading); font-size: 2.2rem; font-weight: 700; color: rgba(200,160,70,0.25); position: absolute; top: 8px; right: 14px; pointer-events: none; }
+        .hex-card-title { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.4rem; }
+        .hex-card-desc { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+        @media (max-width: 768px) { .hex-grid { grid-template-columns: 1fr 1fr; gap: 1.2rem; } }
+        @media (max-width: 480px) { .hex-grid { grid-template-columns: 1fr; } }
+
+        /* ============ TABLES ============ */
+        .delegation-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; position: relative; z-index: 1; }
+        .delegation-table th { text-align: left; font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--gold-light); padding: 1rem 1.2rem; border-bottom: 2px solid var(--border-gold); }
+        .delegation-table td { padding: 1rem 1.2rem; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); }
+        .delegation-table tbody tr:hover { background: rgba(200,160,70,0.03); }
+        .delegation-table .task-col { color: var(--text-primary); font-weight: 500; width: 40%; }
+        .delegation-table .who-col { color: var(--gold-light); }
+        .compare-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1.5rem 0; position: relative; z-index: 1; }
+        .compare-table th { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; padding: 1rem 1.2rem; border-bottom: 2px solid var(--border-gold); }
+        .compare-table th:first-child { color: var(--text-muted); text-align: left; }
+        .compare-table th:nth-child(2) { color: #b0a090; text-align: center; }
+        .compare-table th:nth-child(3) { color: var(--gold-light); text-align: center; }
+        .compare-table td { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); text-align: center; }
+        .compare-table td:first-child { text-align: left; font-weight: 500; color: var(--text-primary); }
+
+        /* ============ CTA ============ */
+        .cta-section { text-align: center; padding: 4rem 1rem; }
+        .cta-card { background: var(--bg-card); border: 2px solid var(--border-gold); border-radius: var(--card-radius); padding: 2.5rem 2rem; max-width: 700px; margin: 0 auto; position: relative; }
+        .cta-card::before { content: ''; position: absolute; inset: -6px; border: 1px solid rgba(200,160,70,0.2); border-radius: calc(var(--card-radius) + 4px); pointer-events: none; }
+        .cta-title { font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--text-primary); margin-bottom: 1rem; }
+        .cta-checklist { list-style: none; text-align: left; display: inline-block; margin: 1.5rem auto; font-size: 0.9rem; }
+        .cta-checklist li { padding: 0.4rem 0; padding-left: 1.5rem; position: relative; color: var(--text-secondary); }
+        .cta-checklist li::before { content: '✓'; position: absolute; left: 0; color: var(--gold-light); font-weight: 700; }
+        .btn-cta { display: inline-block; background: var(--crimson); color: var(--white); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 14px 36px; border: none; border-radius: 2px; font-size: 0.9rem; text-decoration: none; transition: all var(--transition-smooth); margin-top: 1rem; }
+        .btn-cta:hover { background: var(--crimson-bright); box-shadow: 0 8px 30px rgba(180,30,30,0.4); transform: translateY(-2px); }
+
+        /* ============ PRO TIPS ============ */
+        .protip-card { background: var(--bg-card); border: 1px solid var(--border-gold); border-left: 4px solid var(--gold-pale); border-radius: 0 var(--card-radius) var(--card-radius) 0; padding: 1.2rem 1.5rem; margin-bottom: 1rem; }
+        .protip-card:hover { background: var(--bg-card-hover); box-shadow: 0 6px 25px rgba(0,0,0,0.5); border-left-width: 6px; }
+        .protip-num { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; color: var(--gold-pale); margin-right: 0.6rem; }
+        .protip-title { font-weight: 600; color: var(--text-primary); font-size: 0.95rem; display: inline; }
+        .protip-desc { color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.3rem; line-height: 1.5; }
+
+        /* ============ MISC ============ */
+        .highlight-box { background: rgba(200,160,70,0.05); border: 1px solid var(--border-gold); border-radius: var(--card-radius); padding: 1.4rem 1.6rem; margin: 1.5rem 0; font-size: 0.9rem; color: var(--text-secondary); position: relative; z-index: 1; }
+        .highlight-box strong { color: var(--gold-light); }
+        .inline-gold { color: var(--gold-light); font-weight: 500; }
+        .text-sm { font-size: 0.82rem; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .text-center { text-align: center; }
+        @keyframes fadeSlideIn { 0% { opacity: 0; transform: translateY(15px); } 100% { opacity: 1; transform: translateY(0); } }
+        .hero-subtitle-animated { animation: fadeSlideIn 1s ease forwards; }
+
+        /* ============ PATTERN GRID (restore missing) ============ */
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .pattern-item {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: var(--card-radius); padding: 1.2rem 1rem; text-align: center; transition: all var(--transition-smooth);
+        }
+        .pattern-item:hover { border-color: var(--border-gold); }
+        .pattern-item-value {
+            font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; color: var(--gold-light); display: block;
+        }
+        .pattern-item-label {
+            font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.3rem; display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== iOS / WHATSAPP NOTICE ==================== -->
+    <div id="ios-notice">
+        <strong>📱 iPhone / WhatsApp Users:</strong> For the full interactive experience, please open this file in <strong>Safari</strong>.
+        <br><span class="sub-text">Tap the <strong>Share icon</strong> (square with arrow) → Select <strong>"Open in Safari"</strong> — or <strong>Save to Files</strong> then open with Safari.</span>
+        <br><span class="sub-text">The content below is fully readable now, but animations & collapsible sections work best in a browser.</span>
+        <br><button id="dismiss-notice">✓ Got it — Dismiss This Notice</button>
+    </div>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="nav-bar" id="navbar">
+        <a href="#hero" class="nav-logo">AP<span>DECET</span> GUIDE</a>
+        <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#what-is">What Is It</a></li>
+            <li><a href="#syllabus">Syllabus</a></li>
+            <li><a href="#why-fail">Why Fail</a></li>
+            <li><a href="#must-have">Must-Haves</a></li>
+            <li><a href="#leverages">Leverages</a></li>
+            <li><a href="#who-not-how">WHO NOT HOW</a></li>
+            <li><a href="#outperform">Outperform</a></li>
+            <li><a href="#top-scorers">Top Scorers</a></li>
+            <li><a href="#alternatives">Alternatives</a></li>
+            <li><a href="#battle-plan">90-Day Plan</a></li>
+        </ul>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <span class="hero-dedication reveal">
+                🌹 For My Dearest,<br>
+                <span class="dedication-name">SABANA MONDAL</span>
+                💖
+            </span>
+            <div class="hero-badge reveal">Andhra Pradesh D.El.Ed Entrance</div>
+            <h1 class="hero-title reveal">AP DECET Entrance Exam:<br><span class="gold">The Complete Domination Guide</span></h1>
+            <p class="hero-subtitle hero-subtitle-animated reveal">From Zero Knowledge → Top Scorer</p>
+            <div class="hero-stats reveal">
+                <div class="hero-stat">
+                    <span class="hero-stat-number counter-value" id="counterSeats" data-target="6500">0</span>
+                    <span class="hero-stat-label">Total Seats Available</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number counter-value" id="counterPass" data-target="45">0</span>
+                    <span class="hero-stat-label">Average Pass Rate %</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number counter-value" id="counterWeeks" data-target="12">0</span>
+                    <span class="hero-stat-label">Prep Weeks Required</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== SECTION 2: WHAT IS AP DECET ==================== -->
+    <section class="section collapsible-section" id="what-is">
+        <div class="container">
+            <div class="section-number reveal">01</div>
+            <div class="section-header-trigger reveal">
+                <h2 class="section-title">What Is the AP DECET Entrance Exam?</h2>
+                <span class="toggle-icon">+</span>
+            </div>
+            <div class="collapsible-content">
+                <p class="section-subtitle reveal">Understand the battlefield before you step onto it. This exam is your gateway to a government-recognized teaching career in Andhra Pradesh.</p>
+                <div class="grid-2 reveal-stagger">
+                    <div class="card"><span class="card-tag tag-gold">Qualification</span><h3 class="card-title">What It Qualifies You For</h3><p class="card-text">AP DECET grants admission to the <strong class="inline-gold">2-year Diploma in Elementary Education (D.El.Ed)</strong> program across Government DIET colleges and private D.El.Ed institutions in Andhra Pradesh. After completing D.El.Ed, you become eligible for primary and upper-primary teaching positions (Classes 1–8) in government and private schools. This diploma is <strong class="inline-gold">mandatory</strong> for most teaching jobs under the RTE Act.</p></div>
+                    <div class="card"><span class="card-tag tag-crimson">Authority</span><h3 class="card-title">Who Conducts It</h3><p class="card-text">The exam is conducted by <strong class="inline-gold">APSCHE — Andhra Pradesh State Council of Higher Education</strong>, the apex body governing higher education admissions in the state. The official notification is released on the APSCHE website. All admissions are centralized through a single-window counseling process based on your rank.</p></div>
+                    <div class="card"><span class="card-tag tag-green">Eligibility</span><h3 class="card-title">Who Is Eligible</h3><p class="card-text">You must have passed <strong class="inline-gold">10+2 (Intermediate) or equivalent</strong> from a recognized board. Minimum marks: <strong>50% for General category</strong>, <strong>45% for SC/ST/BC</strong>. Minimum age is <strong>17 years</strong> as of the admission year. You must be a resident of Andhra Pradesh or satisfy domicile requirements. No upper age limit (subject to government norms).</p></div>
+                    <div class="card card-gold-border"><span class="card-tag tag-gold">Exam Pattern</span><h3 class="card-title">Exam Structure at a Glance</h3><div class="pattern-grid"><div class="pattern-item"><span class="pattern-item-value">100</span><span class="pattern-item-label">Total Marks</span></div><div class="pattern-item"><span class="pattern-item-value">2 hrs</span><span class="pattern-item-label">Duration</span></div><div class="pattern-item"><span class="pattern-item-value">MCQ</span><span class="pattern-item-label">Question Type</span></div><div class="pattern-item"><span class="pattern-item-value">6</span><span class="pattern-item-label">Subjects</span></div></div><p class="card-text text-sm">All questions are <strong>objective-type multiple choice</strong>. No negative marking in recent patterns. Questions are available in <strong>Telugu and English</strong> medium. The exam tests aptitude, not just memorization.</p></div>
+                </div>
+                <div class="highlight-box reveal mt-2">
+                    <strong>📅 Important Dates (Annual Cycle):</strong> Notification — <strong>April–May</strong> | Application Window — <strong>May–June</strong> | Admit Card — <strong>July</strong> | Exam Date — <strong>July–August</strong> | Results — <strong>August–September</strong> | Counseling — <strong>September–October</strong><br>
+                    <strong>🔗 Official Source:</strong> <span class="inline-gold">https://apsche.ap.gov.in</span> — Always check here for the latest notification. Never rely on third-party sites for dates.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== SECTION 3: SYLLABUS ==================== -->
+    <section class="section collapsible-section" id="syllabus">
+        <div class="container">
+            <div class="section-number reveal">02</div>
+            <div class="section-header-trigger reveal">
+                <h2 class="section-title">Exam Syllabus Breakdown</h2>
+                <span class="toggle-icon">+</span>
+            </div>
+            <div class="collapsible-content">
+                <p class="section-subtitle reveal">Know exactly where the marks are. Allocate your energy proportionate to the weightage. The bars below represent approximate mark distribution.</p>
+                <div class="reveal-stagger">
+                    <div class="progress-wrap"><div class="progress-label-row"><span class="progress-label">General Knowledge & Current Affairs</span><span class="progress-pct">20%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" data-target="20" style="--target-width:20%;"></div></div><p class="text-sm" style="color:var(--text-muted);margin-top:0.3rem;">Topics: Indian History, Geography, Polity, Economy, AP State-specific GK, National/International Current Affairs (last 6 months), Sports, Awards, Science & Tech in news. <br><span class="crimson-accent">⚠ Most students lose marks here due to ignoring daily current affairs.</span> Difficulty: Medium</p></div>
+                    <div class="progress-wrap"><div class="progress-label-row"><span class="progress-label">Teaching Aptitude & Reasoning</span><span class="progress-pct">20%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" data-target="20" style="--target-width:20%;"></div></div><p class="text-sm" style="color:var(--text-muted);margin-top:0.3rem;">Topics: Child Development, Learning Theories, Classroom Management, Teaching Methods, Logical Reasoning (analogies, series, coding-decoding), Verbal & Non-verbal Reasoning. <br><span class="gold-accent">✓ High-scoring if you practice previous patterns.</span> Difficulty: Easy–Medium</p></div>
+                    <div class="progress-wrap"><div class="progress-label-row"><span class="progress-label">Mathematics (Class 10 Level)</span><span class="progress-pct">15%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" data-target="15" style="--target-width:15%;"></div></div><p class="text-sm" style="color:var(--text-muted);margin-top:0.3rem;">Topics: Number System, Algebra, Geometry, Mensuration, Statistics, Percentage, Profit & Loss, Time & Work, Simple/Compound Interest. <br><span class="crimson-accent">⚠ Where students burn time — practice speed calculation.</span> Difficulty: Medium–Hard</p></div>
+                    <div class="progress-wrap"><div class="progress-label-row"><span class="progress-label">Science (Physics, Chemistry, Biology)</span><span class="progress-pct">15%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" data-target="15" style="--target-width:15%;"></div></div><p class="text-sm" style="color:var(--text-muted);margin-top:0.3rem;">Topics: Motion, Light, Electricity (Physics); Acids & Bases, Metals, Carbon Compounds (Chemistry); Human Body, Plants, Nutrition, Diseases (Biology) — all up to Class 10 NCERT/SCERT level. <br><span class="gold-accent">✓ NCERT Class 6–10 Science is sufficient.</span> Difficulty: Medium</p></div>
+                    <div class="progress-wrap"><div class="progress-label-row"><span class="progress-label">Telugu / English Language Skills</span><span class="progress-pct">15%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" data-target="15" style="--target-width:15%;"></div></div><p class="text-sm" style="color:var(--text-muted);margin-top:0.3rem;">Topics: Grammar, Comprehension, Vocabulary, Sentence Correction, Synonyms/Antonyms, Reading Passages. <br><span class="crimson-accent">⚠ Many candidates neglect this — it's easy marks if prepared.</span> Difficulty: Easy</p></div>
+                    <div class="progress-wrap"><div class="progress-label-row"><span class="progress-label">Social Studies Basics</span><span class="progress-pct">15%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" data-target="15" style="--target-width:15%;"></div></div><p class="text-sm" style="color:var(--text-muted);margin-top:0.3rem;">Topics: History (Indian Freedom Movement), Geography (India & AP), Civics (Constitution basics), Economics (basic terms). <br><span class="gold-accent">✓ Overlaps significantly with GK — study smart.</span> Difficulty: Easy–Medium</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== SECTION 4: WHY MOST FAIL ==================== -->
+    <section class="section collapsible-section" id="why-fail">
+        <div class="container">
+            <div class="section-number reveal">03</div>
+            <div class="section-header-trigger reveal">
+                <h2 class="section-title">Why Most Candidates Fail</h2>
+                <span class="toggle-icon">+</span>
+            </div>
+            <div class="collapsible-content">
+                <p class="section-subtitle reveal">Just like 90% of businesses fail because they lack the same few fundamentals — most aspirants fail this exam for <span class="gold-accent">predictable, avoidable reasons</span>. Learn what kills scores before it kills yours.</p>
+                <div class="grid-3 reveal-stagger">
+                    <div class="card"><span class="card-tag tag-crimson">Mistake #1</span><h3 class="card-title">No Structured Plan</h3><p class="card-text"><strong>Why it kills:</strong> Random studying without a calendar means you miss entire subjects, over-study easy topics, and panic at the end. The exam rewards systematic coverage, not sporadic effort.<br><strong>The Fix:</strong> Use the 90-day battle plan (Section 11). Map every topic to a specific day.</p></div>
+                    <div class="card"><span class="card-tag tag-crimson">Mistake #2</span><h3 class="card-title">Ignoring Previous Year Papers</h3><p class="card-text"><strong>Why it kills:</strong> You study everything but the exam repeats patterns. Without analyzing past papers, you don't know what the examiner actually values.<br><strong>The Fix:</strong> Start your prep by solving the last 5 years' papers — identify repeating question types first.</p></div>
+                    <div class="card"><span class="card-tag tag-crimson">Mistake #3</span><h3 class="card-title">Studying Hard Subjects First</h3><p class="card-text"><strong>Why it kills:</strong> Starting with Mathematics or Science drains your motivation. You burn out before reaching high-weightage, easier sections like GK and Language.<br><strong>The Fix:</strong> Begin with easy-win subjects (Language, GK basics) to build momentum, then tackle harder ones.</p></div>
+                    <div class="card"><span class="card-tag tag-crimson">Mistake #4</span><h3 class="card-title">Poor Exam Hall Time Management</h3><p class="card-text"><strong>Why it kills:</strong> Spending 4 minutes on one tough Math question while 10 easy GK questions go unanswered is a rank-destroyer. No negative marking means every unanswered question is a lost opportunity.<br><strong>The Fix:</strong> Target 1.5 minutes max per question. Skip and return. Never leave any question blank.</p></div>
+                    <div class="card"><span class="card-tag tag-crimson">Mistake #5</span><h3 class="card-title">Zero Revision Strategy</h3><p class="card-text"><strong>Why it kills:</strong> You study 40 topics but remember only 25 on exam day. Without spaced revision, your brain discards information. The forgetting curve is brutal.<br><strong>The Fix:</strong> Schedule revision every 7 days. The last 15 days before the exam should be revision-only.</p></div>
+                    <div class="card"><span class="card-tag tag-crimson">Mistake #6</span><h3 class="card-title">Neglecting Telugu/Language Section</h3><p class="card-text"><strong>Why it kills:</strong> Language carries 15% weightage and is objectively easier than Math or Science. Yet aspirants skip it assuming they "already know it." They lose easy marks.<br><strong>The Fix:</strong> Dedicate 30 minutes daily to language practice — grammar rules, comprehension speed, vocabulary.</p></div>
+                    <div class="card"><span class="card-tag tag-crimson">Mistake #7</span><h3 class="card-title">Overconfidence on GK</h3><p class="card-text"><strong>Why it kills:</strong> GK is the most dynamic section — 6 months of current affairs can't be crammed in the last week. Overconfident students ignore daily GK and lose the easiest 20% of marks.<br><strong>The Fix:</strong> 30 minutes of daily current affairs from Day 1. Use a dedicated GK app or Telegram channel.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== SECTION 5: MUST-HAVES ==================== -->
+    <section class="section collapsible-section" id="must-have">
+        <div class="container">
+            <div class="section-number reveal">04</div>
+            <div class="section-header-trigger reveal">
+                <h2 class="section-title">What a Winning Candidate Must Have</h2>
+                <span class="toggle-icon">+</span>
+            </div>
+            <div class="collapsible-content">
+                <p class="section-subtitle reveal">Just as every surviving business needs <span class="gold-accent">6 non-negotiable assets</span> — every top scorer in AP DECET possesses these 6 pillars. None are optional.</p>
+                <div class="hex-grid reveal-stagger">
+                    <div class="hex-card"><span class="hex-card-num">01</span><span class="hex-card-icon">📅</span><h3 class="hex-card-title">90-Day Study Calendar</h3><p class="hex-card-desc">Structure beats talent. A day-by-day mapped calendar eliminates decision fatigue. Every morning you know exactly what to study — no wasted willpower.</p></div>
+                    <div class="hex-card"><span class="hex-card-num">02</span><span class="hex-card-icon">📄</span><h3 class="hex-card-title">5 Years' Question Papers</h3><p class="hex-card-desc">Intelligence trumps effort. Previous papers reveal the examiner's mind — question patterns, favorite topics, difficulty range. This is your reconnaissance data.</p></div>
+                    <div class="hex-card"><span class="hex-card-num">03</span><span class="hex-card-icon">⏰</span><h3 class="hex-card-title">Daily 2-Hour Deep Work</h3><p class="hex-card-desc">Consistency compounds. Two focused, uninterrupted hours every single day beat 10-hour cram sessions. Deep work builds neural pathways that last.</p></div>
+                    <div class="hex-card"><span class="hex-card-num">04</span><span class="hex-card-icon">🤝</span><h3 class="hex-card-title">Mentor or Study Group</h3><p class="hex-card-desc">Leverage multiplies results. A mentor who has cracked this exam or a committed study group provides accountability, shortcuts, and morale when motivation dips.</p></div>
+                    <div class="hex-card"><span class="hex-card-num">05</span><span class="hex-card-icon">📝</span><h3 class="hex-card-title">Weekly Mock Test Habit</h3><p class="hex-card-desc">Feedback loops drive improvement. One full mock test every week under timed conditions. Analyze mistakes. Adjust strategy. Repeat. This is your growth engine.</p></div>
+                    <div class="hex-card"><span class="hex-card-num">06</span><span class="hex-card-icon">💪</span><h3 class="hex-card-title">Physical & Mental Fitness</h3><p class="hex-card-desc">Stamina wins wars. 2 hours in the exam hall require peak mental clarity. Sleep, hydration, light exercise, and stress management are performance multipliers.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== SECTION 6: LEVERAGES ==================== -->
+    <section class="section collapsible-section" id="leverages">
+        <div class="container">
+            <div class="section-number reveal">05</div>
+            <div class="section-header-trigger reveal">
+                <h2 class="section-title">Your Best Leverages — Unfair Advantages</h2>
+                <span class="toggle-icon">+</span>
+            </div>
+            <div class="collapsible-content">
+                <p class="section-subtitle reveal">Smart aspirants don't work harder — they use <span class="gold-accent">leverage</span>. These 6 resources give you an asymmetric edge over candidates who are studying blind.</p>
+                <div class="grid-3 reveal-stagger">
+                    <div class="card card-gold-border"><span class="card-tag tag-gold">Leverage #1</span><h3 class="card-title">NCERT Books (Class 6–10)</h3><p class="card-text"><strong>Why it works:</strong> NCERT textbooks are <strong>free, comprehensive, and directly aligned</strong> with the AP DECET syllabus for Science, Mathematics, and Social Studies. They are the gold standard. Most exam questions are derived from NCERT concepts.<br><strong>How to use:</strong> Download PDFs from ncert.nic.in. Study one chapter per day. Focus on end-of-chapter questions.<br><strong>Time:</strong> 45 min/day</p></div>
+                    <div class="card card-gold-border"><span class="card-tag tag-gold">Leverage #2</span><h3 class="card-title">Telugu YouTube Prep Channels</h3><p class="card-text"><strong>Why it works:</strong> Several Telugu-language YouTube channels offer <strong>free AP DECET-specific coaching</strong> — topic explanations, mock tests, and strategy sessions in your native language. Visual learning accelerates retention.<br><strong>How to use:</strong> Search "AP DECET preparation Telugu" on YouTube. Subscribe to 2–3 active channels. Watch at 1.5x speed.<br><strong>Time:</strong> 30 min/day</p></div>
+                    <div class="card card-gold-border"><span class="card-tag tag-gold">Leverage #3</span><h3 class="card-title">Telegram Groups for Aspirants</h3><p class="card-text"><strong>Why it works:</strong> Active Telegram groups share <strong>daily GK quizzes, previous year PDFs, and real-time exam updates</strong>. The community acts as an always-on study partner and early warning system for notification changes.<br><strong>How to use:</strong> Search "AP DECET" or "AP DElEd" on Telegram. Join 2 active groups. Participate in daily quizzes.<br><strong>Time:</strong> 15 min/day</p></div>
+                    <div class="card card-gold-border"><span class="card-tag tag-gold">Leverage #4</span><h3 class="card-title">SCERT Andhra Pradesh Textbooks</h3><p class="card-text"><strong>Why it works:</strong> SCERT AP textbooks are <strong>directly aligned to the state curriculum</strong> that the AP DECET exam draws from. They are more relevant than any private publisher's guide.<br><strong>How to use:</strong> Download from the SCERT AP official website. Use these for Telugu medium preparation and AP-specific content.<br><strong>Time:</strong> 40 min/day</p></div>
+                    <div class="card card-gold-border"><span class="card-tag tag-gold">Leverage #5</span><h3 class="card-title">Government Coaching Centers</h3><p class="card-text"><strong>Why it works:</strong> AP government runs <strong>free or highly subsidized coaching programs</strong> for entrance exams including DECET. These centers provide structured coaching, study materials, and mock tests at minimal cost.<br><strong>How to use:</strong> Inquire at your nearest Government DIET college or District Education Office about free coaching batches.<br><strong>Time:</strong> 2–3 hrs/week</p></div>
+                    <div class="card card-gold-border"><span class="card-tag tag-gold">Leverage #6</span><h3 class="card-title">APSCHE Official Website</h3><p class="card-text"><strong>Why it works:</strong> The <strong>only source of truth</strong> for notifications, syllabus changes, exam dates, and results. Relying on third-party sites risks outdated or wrong information.<br><strong>How to use:</strong> Bookmark https://apsche.ap.gov.in. Check weekly for updates. Download the official prospectus PDF when released.<br><strong>Time:</strong> 5 min/week</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== SECTION 7: WHO NOT HOW ==================== -->
+    <section class="section collapsible-section" id="who-not-how">
+        <div class="container">
+            <div class="section-number reveal">06</div>
+            <div class="section-header-trigger reveal">
+                <h2 class="section-title">WHO NOT HOW — The Delegation Strategy</h2>
+                <span class="toggle-icon">+</span>
+            </div>
+            <div class="collapsible-content">
+                <p class="section-subtitle reveal">Stop asking "<span class="crimson-accent">HOW</span> do I do this?" Start asking "<span class="gold-accent">WHO</span> has already done this that I can learn from?" The fastest path to a top score is using other people's expertise, not figuring everything out yourself.</p>
+                <div class="reveal" style="overflow-x:auto;">
+                    <table class="delegation-table">
+                        <thead><tr><th class="task-col">🧩 THE TASK</th><th class="who-col">👤 WHO / WHAT RESOURCE</th></tr></thead>
+                        <tbody>
+                            <tr><td class="task-col">Who can teach you Mathematics better than self-study?</td><td class="who-col">Telugu YouTube teachers like <strong>Ramesh Sir Maths (YouTube)</strong>, <strong>Mahesh Maths Academy</strong>, and <strong>NCERT Class 10 Maths playlists</strong>. Their visual explanations make complex problems intuitive. Watch topic-wise, solve alongside.</td></tr>
+                            <tr><td class="task-col">Who has already solved last year's papers?</td><td class="who-col">Online communities on <strong>Telegram (AP DECET groups)</strong> and <strong>YouTube channels</strong> that publish solved papers with explanations. Many DIET toppers upload their solved paper PDFs. Search and download — don't solve from scratch blind.</td></tr>
+                            <tr><td class="task-col">Who can quiz you daily?</td><td class="who-col">A <strong>study partner or accountability buddy</strong> — ideally someone also preparing for DECET. Exchange 10 daily quiz questions via WhatsApp. Alternatively, use Telegram group daily quizzes. Competition fuels consistency.</td></tr>
+                            <tr><td class="task-col">Who can give you structured notes?</td><td class="who-col"><strong>Toppers' notes</strong> (ask previous year qualifiers), <strong>SCERT AP materials</strong>, and <strong>NCERT summary PDFs</strong>. Don't spend months making notes — use notes that already exist. Adapt, don't create from zero.</td></tr>
+                            <tr><td class="task-col">Who already cracked it?</td><td class="who-col">Find <strong>2–3 previous year toppers</strong> (via Telegram, YouTube interviews, or local DIET colleges). Ask them: What was their daily schedule? Which books did they actually use? What surprised them on exam day? Their answers are worth 50 hours of guesswork.</td></tr>
+                            <tr><td class="task-col">Who can keep you accountable?</td><td class="who-col">A <strong>family member, friend, or mentor</strong> who checks your weekly mock test scores. Public commitment increases follow-through. Tell someone your weekly target and ask them to check on you every Sunday.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="highlight-box reveal mt-2">
+                    <strong>🧠 Core Principle:</strong> The "WHO NOT HOW" mindset means you <strong>never struggle alone</strong>. For every challenge in your preparation, the first question is: <span class="gold-accent">"Who has already solved this?"</span> — not "How do I solve this?" This single shift saves hundreds of hours and dramatically increases your probability of a top score.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== SECTION 8: OUTPERFORM 95% ==================== -->
+    <section class="section collapsible-section" id="outperform">
+        <div class="container">
+            <div class="section-number reveal">07</div>
+            <div class="section-header-trigger reveal">
+                <h2 class="section-title">How to Outperform 95% of Candidates</h2>
+                <span class="toggle-icon">+</span>
+            </div>
+            <div class="collapsible-content">
+                <p class="section-subtitle reveal">The difference between average and elite is <span class="gold-accent">marginal daily edges</span> compounded over 90 days. Here is the exact framework that separates top 5% scorers from everyone else.</p>
+                <div class="reveal-stagger">
+                    <div class="card card-gold-border mb-1"><span class="card-tag tag-gold">Morning Routine</span><h3 class="card-title">The Power Morning: 30 Min GK + 30 Min Subject</h3><p class="card-text">Wake up at the same time every day. First 30 minutes: <strong>current affairs and GK</strong> (fresh mind absorbs facts best). Next 30 minutes: <strong>one core subject topic</strong> (rotating daily). This 1-hour morning ritual, done consistently for 90 days, builds an unassailable knowledge base. The morning slot is sacred — never skip it.</p></div>
+                    <div class="card card-gold-border mb-1"><span class="card-tag tag-gold">80/20 Rule</span><h3 class="card-title">Identify the 20% Topics That Give 80% Marks</h3><p class="card-text">Analyze 5 years of previous papers. You'll discover that <strong>certain topics appear almost every year</strong> — Indian Freedom Movement in History, Number System in Math, Human Body in Science, Current Affairs last 3 months in GK. These are your 20% golden topics. Master them completely before touching obscure topics that rarely appear. <span class="gold-accent">Precision beats volume.</span></p></div>
+                    <div class="card card-gold-border mb-1"><span class="card-tag tag-gold">Exam Hall Pacing</span><h3 class="card-title">1.5 Minutes Max Per Question — The Iron Rule</h3><p class="card-text">100 questions in 120 minutes = 1.2 minutes per question on average. Set a hard cutoff: <strong>90 seconds per question</strong>. If you're stuck, mark your best guess and move on. Return only if time permits. Since there's typically no negative marking, <strong>never leave any question unanswered</strong>. A guess has a 25% chance; a blank has 0%.</p></div>
+                    <div class="card card-gold-border mb-1"><span class="card-tag tag-gold">Last 15 Days</span><h3 class="card-title">Revision Only — Zero New Topics</h3><p class="card-text">The final 15 days are for <strong>consolidation, not exploration</strong>. Any new topic started now will be superficial and panic-inducing. Instead: revise all notes, re-solve previous papers, take 3 full mock tests under exam conditions, and sleep 8 hours every night. Your brain consolidates memory during sleep — protect it ruthlessly.</p></div>
+                    <div class="card card-gold-border mb-1"><span class="card-tag tag-gold">Exam Day Protocol</span><h3 class="card-title">What to Eat, When to Arrive, How to Sequence</h3><p class="card-text"><strong>Night before:</strong> Light dinner, lay out clothes & documents, sleep by 10 PM. <strong>Morning:</strong> Wake 2 hours before exam, light breakfast (banana, nuts, water — no heavy food), arrive at the center <strong>45 minutes early</strong>. <strong>In the hall:</strong> Start with your strongest section to build confidence, then move to moderate, tackle hard questions last. This sequencing protects your momentum.</p></div>
+                </div>
+                <h3 class="reveal mt-2" style="font-family:var(--font-heading);font-size:1.5rem;color:var(--gold-light);">⚡ 5 Expert-Level Pro Tips</h3>
+                <div class="reveal-stagger mt-1">
+                    <div class="protip-card"><span class="protip-num">01</span><span class="protip-title">Use the "Teach-Back" Method</span><p class="protip-desc">After studying a topic, explain it out loud as if teaching a 10-year-old. If you can't explain it simply, you don't understand it well enough. This exposes knowledge gaps instantly.</p></div>
+                    <div class="protip-card"><span class="protip-num">02</span><span class="protip-title">Create a "Mistake Journal"</span><p class="protip-desc">Every time you get a mock test question wrong, write it in a dedicated notebook with the correct answer and reason. Review this journal weekly. Your mistakes are your most valuable teacher.</p></div>
+                    <div class="protip-card"><span class="protip-num">03</span><span class="protip-title">Leverage the "Priming Effect"</span><p class="protip-desc">Skim through all 100 questions in the first 3 minutes before attempting any. Your subconscious brain starts working on hard questions in the background while you solve easy ones.</p></div>
+                    <div class="protip-card"><span class="protip-num">04</span><span class="protip-title">Master the Elimination Technique</span><p class="protip-desc">For MCQs, focus on eliminating wrong options rather than finding the right one. If you can eliminate 2 options confidently, your odds jump from 25% to 50%. This is a game-changer for tough questions.</p></div>
+                    <div class="protip-card"><span class="protip-num">05</span><span class="protip-title">Use Active Recall, Not Re-reading</span><p class="protip-desc">Close the book and try to recall what you just studied. Re-reading creates an illusion of mastery. Active recall — forcing your brain to retrieve information — strengthens memory 3x more effectively.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== SECTION 9: TOP SCORERS ==================== -->
+    <section class="section collapsible-section" id="top-scorers">
+        <div class="container">
+            <div class="section-number reveal">08</div>
+            <div class="section-header-trigger reveal">
+                <h2 class="section-title">What Top Scorers Do Differently</h2>
+                <span class="toggle-icon">+</span>
+            </div>
+            <div class="collapsible-content">
+                <p class="section-subtitle reveal">The gap between an average candidate and a top 1% scorer is not intelligence — it's <span class="gold-accent">strategy, systems, and mindset</span>. Here is the direct comparison.</p>
+                <div class="reveal" style="overflow-x:auto;">
+                    <table class="compare-table">
+                        <thead><tr><th>Dimension</th><th>❌ Average Candidate</th><th>✅ Top Scorer</th></tr></thead>
+                        <tbody>
+                            <tr><td>Daily Study Hours</td><td>Inconsistent, 0–3 hours</td><td>Consistent 2–3 hours, same time daily</td></tr>
+                            <tr><td>Study Method</td><td>Passive reading, highlighting</td><td>Active recall, teaching back, solving</td></tr>
+                            <tr><td>Resources Used</td><td>Random guides, too many books</td><td>NCERT + SCERT + Previous Papers only</td></tr>
+                            <tr><td>Mock Tests Taken</td><td>0–3 total, untimed</td><td>8–12 full tests, strict exam conditions</td></tr>
+                            <tr><td>Revision Cycles</td><td>One pass through material</td><td>3–4 spaced revision cycles</td></tr>
+                            <tr><td>Starting Point</td><td>Textbooks, Chapter 1</td><td>Previous year papers FIRST</td></tr>
+                            <tr><td>Mindset</td><td>"I hope I pass"</td><td>"I am preparing for a top rank"</td></tr>
+                            <tr><td>GK Preparation</td><td>Crammed in last week</td><td>30 min daily from Day 1</td></tr>
+                            <tr><td>Exam Simulation</td><td>Never practiced timed</td><td>Weekly timed mock from Day 30</td></tr>
+                            <tr><td>Error Analysis</td><td>Ignores mistakes</td><td>Maintains a mistake journal</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="highlight-box reveal mt-2">
+                    <strong>🏆 The Topper's Secret Stack:</strong><br>
+                    ❶ <strong>They start with previous papers FIRST</strong> (not textbooks) — this reveals exactly what to study.<br>
+                    ❷ <strong>They identify the examiner's pattern</strong> — repetitive question types, favorite topics, common traps.<br>
+                    ❸ <strong>They master easy marks first</strong> — GK and Language are quick wins that build score momentum.<br>
+                    ❹ <strong>They simulate exam conditions weekly</strong> — same time, same duration, same pressure.<br>
+                    ❺ <strong>They study the SCERT syllabus, not random books</strong> — precision over volume, every single time.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== SECTION 10: ALTERNATIVES ==================== -->
+    <section class="section collapsible-section" id="alternatives">
+        <div class="container">
+            <div class="section-number reveal">09</div>
+            <div class="section-header-trigger reveal">
+                <h2 class="section-title">4 Alternative Paths Into the Education Sector</h2>
+                <span class="toggle-icon">+</span>
+            </div>
+            <div class="collapsible-content">
+                <p class="section-subtitle reveal">AP DECET is powerful — but it's not the only door. If it's not the right fit, here are <span class="gold-accent">4 alternative routes</span> to a stable, rewarding teaching career.</p>
+                <div class="grid-2 reveal-stagger">
+                    <div class="card"><span class="card-tag tag-gold">Alternative #1</span><h3 class="card-title">AP TET — Teacher Eligibility Test</h3><p class="card-text"><strong>What it is:</strong> The Andhra Pradesh Teacher Eligibility Test qualifies you for direct teaching positions in government schools (Classes 1–8) without requiring D.El.Ed separately (though D.El.Ed is still needed for permanent recruitment).<br><strong>Eligibility:</strong> 10+2 with D.El.Ed OR Graduation with B.Ed.<br><strong>Salary Potential:</strong> ₹25,000–₹45,000/month (government scale).<br><strong>Difficulty:</strong> Moderate — requires dedicated preparation but has a clear syllabus.</p></div>
+                    <div class="card"><span class="card-tag tag-gold">Alternative #2</span><h3 class="card-title">CTET — Central Teacher Eligibility Test</h3><p class="card-text"><strong>What it is:</strong> The Central TET, conducted by CBSE, qualifies you for teaching positions in <strong>central government schools</strong> (Kendriya Vidyalayas, Navodaya Vidyalayas) and many private schools across India.<br><strong>Eligibility:</strong> 10+2 with D.El.Ed OR Graduation with B.Ed.<br><strong>Salary Potential:</strong> ₹35,000–₹60,000/month (central government scale).<br><strong>Difficulty:</strong> Moderate–Hard — national competition, but excellent career prospects.</p></div>
+                    <div class="card"><span class="card-tag tag-gold">Alternative #3</span><h3 class="card-title">AP DSC — District Selection Committee</h3><p class="card-text"><strong>What it is:</strong> The DSC exam is the <strong>direct government teacher recruitment</strong> process in Andhra Pradesh. Passing DSC means a permanent government teaching job with full benefits and pension.<br><strong>Eligibility:</strong> D.El.Ed or B.Ed + AP TET qualification.<br><strong>Salary Potential:</strong> ₹30,000–₹55,000/month with full government benefits.<br><strong>Difficulty:</strong> Hard — highly competitive, but the reward is a lifetime secure career.</p></div>
+                    <div class="card"><span class="card-tag tag-gold">Alternative #4</span><h3 class="card-title">Private School Teacher (No Entrance)</h3><p class="card-text"><strong>What it is:</strong> Many CBSE, ICSE, and international private schools hire teachers based on <strong>qualifications and interviews</strong> rather than entrance exams. This is the fastest entry point into teaching.<br><strong>Eligibility:</strong> Graduation + B.Ed preferred; D.El.Ed for primary sections.<br><strong>Salary Potential:</strong> ₹18,000–₹40,000/month (varies widely by school tier).<br><strong>Difficulty:</strong> Easy to enter — but growth requires continuous upskilling and certifications.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== SECTION 11: 90-DAY BATTLE PLAN ==================== -->
+    <section class="section collapsible-section" id="battle-plan">
+        <div class="container">
+            <div class="section-number reveal">10</div>
+            <div class="section-header-trigger reveal">
+                <h2 class="section-title">The 90-Day Battle Plan</h2>
+                <span class="toggle-icon">+</span>
+            </div>
+            <div class="collapsible-content">
+                <p class="section-subtitle reveal">This is your <span class="gold-accent">operational war map</span>. Every day has a purpose. Every phase builds on the last. Follow this and you will be ready.</p>
+                <div class="timeline-horizontal reveal">
+                    <div class="timeline-phase"><div class="timeline-dot"></div><div class="timeline-phase-num">I</div><h3 class="timeline-phase-title">Foundation</h3><p class="timeline-phase-days">Days 1 → 30</p><ul class="timeline-checklist"><li>Download syllabus & all NCERT/SCERT PDFs</li><li>Collect previous 5 years' question papers</li><li>Build daily 2-hour study habit (same time)</li><li>Start 30-min daily GK & current affairs</li><li>Complete one pass of all subjects (shallow)</li><li>Identify 80/20 high-weightage topics</li><li>Join 2 Telegram groups for daily quizzes</li><li>Take 1 diagnostic mock test (baseline score)</li></ul></div>
+                    <div class="timeline-phase"><div class="timeline-dot"></div><div class="timeline-phase-num">II</div><h3 class="timeline-phase-title">Intensive Practice</h3><p class="timeline-phase-days">Days 31 → 60</p><ul class="timeline-checklist"><li>Deep-dive into high-weightage topics</li><li>Solve 1 full previous paper per week</li><li>Subject-wise deep work (rotate daily)</li><li>GK & current affairs: 45 min daily now</li><li>Weekly timed mock test every Sunday</li><li>Start mistake journal — review every Friday</li><li>Begin language section daily practice</li><li>Aim: complete 5 full mock tests by Day 60</li></ul></div>
+                    <div class="timeline-phase"><div class="timeline-dot"></div><div class="timeline-phase-num">III</div><h3 class="timeline-phase-title">Domination Mode</h3><p class="timeline-phase-days">Days 61 → 90</p><ul class="timeline-checklist"><li>Previous papers ONLY — solve all 5 years twice</li><li>3 full exam simulations (same time, same duration)</li><li>Revision cycle: every 3 days, rotate subjects</li><li>No new topics — consolidate existing knowledge</li><li>Memorize key formulas, dates, facts (flashcards)</li><li>Sleep 8 hours, light exercise daily</li><li>Exam day dry run: route, documents, timing</li><li>Final week: confidence building, not cramming</li></ul></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ==================== CTA ==================== -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <div class="section-number reveal text-center">11</div>
+            <div class="cta-card reveal">
+                <h2 class="cta-title">This Exam Can Unlock Everything</h2>
+                <p style="color:var(--text-secondary);font-size:1rem;max-width:500px;margin:0 auto 1.5rem;line-height:1.7;">
+                    A <span class="gold-accent">government teaching career</span> with lifetime security.<br>
+                    The ability to <span class="gold-accent">open your own school</span> someday.<br>
+                    <span class="gold-accent">Financial freedom</span> through a stable, respected profession.<br>
+                    This is not just an exam — it's a <strong>launchpad</strong>.
+                </p>
+                <h3 style="font-family:var(--font-heading);color:var(--gold-light);font-size:1.3rem;margin-bottom:1rem;">Start Today — Day 1 Action Checklist</h3>
+                <ul class="cta-checklist">
+                    <li>Bookmark the APSCHE official website</li>
+                    <li>Download the latest AP DECET syllabus PDF</li>
+                    <li>Collect 5 years of previous question papers</li>
+                    <li>Download NCERT Class 6–10 Science & Math PDFs</li>
+                    <li>Set a non-negotiable daily 2-hour study block</li>
+                    <li>Join 2 AP DECET Telegram groups</li>
+                    <li>Tell one person your 90-day goal (accountability)</li>
+                    <li>Take a diagnostic mock test to know your baseline</li>
+                </ul>
+                <a href="#battle-plan" class="btn-cta">🚀 Go to the 90-Day Battle Plan</a>
+                <p style="color:var(--text-muted);font-size:0.75rem;margin-top:1.5rem;">The best time to start was yesterday. The second best time is now.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align:center;padding:2rem 1rem;border-top:1px solid var(--border-subtle);color:var(--text-muted);font-size:0.75rem;">
+        <p>AP DECET Domination Guide — Strategic Command Center · Built for serious aspirants · Not affiliated with APSCHE</p>
+        <p style="margin-top:0.3rem;">Always verify official information at <span class="inline-gold">https://apsche.ap.gov.in</span></p>
+        <p style="margin-top:0.6rem; color:var(--gold-light); font-style:italic; font-size:0.85rem;">✨ Written by <strong>SONU</strong> for Pechiii ✨</p>
+    </footer>
+
+    <script>
+        (function() {
+            document.body.classList.add('js-ready');
+
+            // Collapsible toggle
+            const collapsibleSections = document.querySelectorAll('.collapsible-section');
+            collapsibleSections.forEach(function(section) {
+                const trigger = section.querySelector('.section-header-trigger');
+                const content = section.querySelector('.collapsible-content');
+                if (!trigger || !content) return;
+                trigger.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (section.classList.contains('open')) {
+                        content.style.maxHeight = '0';
+                        section.classList.remove('open');
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        section.classList.add('open');
+                    }
+                });
+            });
+
+            // Dismiss notice
+            document.getElementById('dismiss-notice')?.addEventListener('click', function() {
+                document.getElementById('ios-notice').classList.add('dismissed');
+            });
+
+            // Scroll reveal observer
+            const revealObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // Progress bars
+            const progressObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        progressObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            document.querySelectorAll('.progress-bar-fill').forEach(bar => progressObserver.observe(bar));
+
+            // Counters
+            const counterElements = document.querySelectorAll('.counter-value');
+            let countersAnimated = false;
+            function animateCounter(el) {
+                const target = parseInt(el.getAttribute('data-target'), 10);
+                const duration = 1800;
+                const startTime = performance.now();
+                function update(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.round(target * eased);
+                    el.textContent = current;
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        el.textContent = target;
+                        el.classList.remove('animating');
+                    }
+                }
+                el.classList.add('animating');
+                requestAnimationFrame(update);
+            }
+            const counterObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting && !countersAnimated) {
+                        countersAnimated = true;
+                        counterElements.forEach(el => animateCounter(el));
+                        counterObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.6 });
+            if (counterElements.length > 0) {
+                const heroStats = counterElements[0].closest('.hero-stats');
+                counterObserver.observe(heroStats || counterElements[0]);
+            }
+
+            // Nav active state
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const sectionsMap = [];
+            navLinks.forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    const section = document.querySelector(href);
+                    if (section) sectionsMap.push({ link: link, section: section });
+                }
+            });
+            const navObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(function(link) {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + id) link.classList.add('active');
+                        });
+                    }
+                });
+            }, { threshold: 0.3, rootMargin: '-60px 0px -30% 0px' });
+            sectionsMap.forEach(s => navObserver.observe(s.section));
+
+            // Navbar scroll effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 40) navbar.classList.add('scrolled');
+                else navbar.classList.remove('scrolled');
+            });
+
+            // Mobile nav toggle
+            const navToggle = document.getElementById('navToggle');
+            const navLinksContainer = document.getElementById('navLinks');
+            navToggle.addEventListener('click', function() {
+                navLinksContainer.classList.toggle('open');
+            });
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinksContainer.classList.remove('open');
+                });
+            });
+
+            // Smooth scroll and auto-expand
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const target = document.querySelector(targetId);
+                    if (!target) return;
+                    e.preventDefault();
+                    const navHeight = navbar.offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 10;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+
+                    if (target.classList.contains('collapsible-section')) {
+                        const content = target.querySelector('.collapsible-content');
+                        if (content && !target.classList.contains('open')) {
+                            setTimeout(function() {
+                                content.style.maxHeight = content.scrollHeight + 'px';
+                                target.classList.add('open');
+                            }, 400);
+                        }
+                    }
+                });
+            });
+
+            // Initial reveal trigger for above-the-fold
+            setTimeout(function() {
+                document.querySelectorAll('.reveal').forEach(function(el) {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('visible');
+                });
+                document.querySelectorAll('.progress-bar-fill').forEach(function(bar) {
+                    const rect = bar.getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) bar.classList.add('animated');
+                });
+                if (!countersAnimated && counterElements.length > 0) {
+                    const rect = counterElements[0].getBoundingClientRect();
+                    if (rect.top < window.innerHeight && rect.bottom > 0) {
+                        countersAnimated = true;
+                        counterElements.forEach(el => animateCounter(el));
+                    }
+                }
+            }, 200);
+        })();
+    </script>
+</body>
+</html>
